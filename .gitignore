@@ -1,0 +1,5 @@
+build/
+target/
+*.jar
+__pycache__/
+src/test/resources/reference_scores.jsonl
