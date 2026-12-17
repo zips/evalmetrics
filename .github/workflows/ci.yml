@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java: ["17", "21"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Score the test answers with the Python reference packages
+        run: |
+          pip install sacrebleu==2.6.0 rouge-score==0.1.2
+          python scripts/make_reference_scores.py
+      - run: sh test.sh
+      - run: sh build.sh && java -jar evalmetrics.jar --version
+      - run: mvn -B -q package && java -jar target/evalmetrics-0.1.0.jar --version
