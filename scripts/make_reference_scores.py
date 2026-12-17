@@ -7,6 +7,7 @@ the reference Python implementations give them. The Java tests must reproduce ev
 
 import collections
 import json
+import os
 import random
 import re
 import string
@@ -116,6 +117,7 @@ def cases():
 
 
 def main():
+    os.makedirs("src/test/resources", exist_ok=True)
     with open("src/test/resources/reference_scores.jsonl", "w", encoding="utf-8") as out:
         for prediction, references in cases():
             rouge = [SCORER.score(r, prediction) for r in references]
